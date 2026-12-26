@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#062629" />
+    <link rel="icon" href="/leaf.svg" />
+    <title>Wildward — Spirit of the Forest</title>
+    <link rel="preload" href="/art/greenwood.webp" as="image" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main id="stage">
+      <canvas aria-label="Use the fixed island controls to block the runner in the forest"></canvas>
+      <header>
+        <h1><img src="/leaf.svg" alt="" />Wildward</h1>
+        <div id="level">
+          <div class="eyebrow"><span id="number">A1 · Canopy</span></div>
+          <h2 id="name">Crownfall</h2>
+        </div>
+        <nav>
+          <button id="map" title="World map (G)" aria-label="World map">
+            <span><span class="caption" id="areaLabel">Area</span><span id="localView"></span></span>
+            <span
+              ><span class="caption">World <kbd id="mapKey">G</kbd></span
+              ><span id="worldView"></span
+            ></span>
+          </button>
+          <button id="mute" class="icon" title="Mute (M)" aria-label="Mute">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor" />
+              <path id="waves" d="M16 8Q20 12 16 16M19 5Q26 12 19 19" />
+            </svg>
+          </button>
+          <button id="help" class="icon" title="How to play (H)" aria-label="How to play">
+            <svg viewBox="0 0 24 24">
+              <path d="M2 16L4 9Q5 5 9 6Q12 7 15 6Q19 5 20 9L22 16Q22 21 18 18L15 15H9L6 18Q2 21 2 16Z" />
+              <path d="M6 11h4m-2 -2v4m7-1v.2m2-2.5v.2" />
+            </svg>
+          </button>
+          <button id="pause" class="icon" title="Pause (Esc)" aria-label="Pause">
+            <svg viewBox="0 0 24 24"><path d="M8 6V18M16 6V18" style="stroke-width: 4" /></svg>
+          </button>
+          <button id="fullscreen" class="icon" title="Fullscreen" aria-label="Fullscreen">
+            <svg viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6" /></svg>
+          </button>
+        </nav>
+      </header>
+      <footer>
+        <section>
+          <div class="caption">Runner powers</div>
+          <div id="powers"></div>
+        </section>
+        <div id="action">
+          <div id="objective">Stop the runner before the shrine</div>
+          <button class="primary" id="start">
+            <svg viewBox="0 0 20 20"><path d="M4 2 L18 10 L4 18Z" /></svg> Start Game
+            <kbd id="startKey">Enter</kbd>
+          </button>
+        </div>
+        <div id="status" hidden>
+          <div id="tip"></div>
+          <div id="score"></div>
+        </div>
+        <section>
+          <div class="caption">Your terrain</div>
+          <div class="controls">
+            <button id="slow" title="Slow the runner · Space / Xbox LB">
+              <svg viewBox="-16 -16 32 32">
+                <path d="M-9 -11H9M-9 11H9M-7 -10C-7 0 7 0 7 10M7 -10C7 0 -7 0 -7 10" /></svg
+              ><span
+                ><strong>Slow <kbd>Space</kbd></strong
+                ><b>Ready</b></span
+              >
+            </button>
+            <div id="terrain"></div>
+          </div>
+        </section>
+      </footer>
+      <div id="point" hidden role="status"></div>
+      <dialog aria-labelledby="heading">
+        <button id="close" class="icon" aria-label="Close">
+          <svg viewBox="0 0 24 24"><path d="M6 6L18 18M6 18L18 6" /></svg>
+        </button>
+        <h2 id="heading" tabindex="-1"></h2>
+        <div id="description"></div>
+        <div id="atlas" hidden></div>
+        <div class="actions">
+          <button id="browse">World map</button>
+          <button id="train">Practice room</button>
+          <button class="primary" id="continue"></button>
+          <button id="restart">Restart game</button>
+        </div>
+      </dialog>
+    </main>
+    <script type="module" src="/main.ts"></script>
+  </body>
+</html>

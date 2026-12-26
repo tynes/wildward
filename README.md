@@ -45,3 +45,9 @@ Run `npm test` for simulation and input tests and `npm run build` for type check
 ## Assets
 
 The [art notes](ART.md) include the original image prompts. Forest ambience and foliage movement come from the Sound plugin. The game uses Web Audio for interactive jump, landing, movement and scoring cues. The fonts are Cinzel and Nunito Sans from Fontsource.
+
+## GitHub Pages
+
+In [the repository’s Pages settings](https://github.com/tynes/wildward/settings/pages), choose **GitHub Actions** as the source. Push to `main` or run [Deploy Wildward to GitHub Pages](https://github.com/tynes/wildward/actions/workflows/pages.yml) manually. The workflow tests the game, builds it with Node 24, and publishes only `dist/`.
+
+The default game URL is [tynes.github.io/wildward/](https://tynes.github.io/wildward/). The build uses relative asset URLs so the same files work under a repository path or at a domain root.
